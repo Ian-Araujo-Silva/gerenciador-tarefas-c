@@ -8,7 +8,10 @@ void tarefas_iniciar(ListaTarefas *l) {
     l->proximo_id = 1;
 }
 
-/* Formato do arquivo, uma tarefa por linha:  id|prioridade|concluida|texto */
+/* Formato do arquivo:
+ *   #proximo=N                         (primeira linha: próximo id a usar)
+ *   id|prioridade|concluida|texto      (uma tarefa por linha)
+ * Guardar o próximo id evita reaproveitar o número de uma tarefa removida. */
 int tarefas_carregar(ListaTarefas *l, const char *arquivo) {
     tarefas_iniciar(l);
     FILE *f = fopen(arquivo, "r");
@@ -16,6 +19,11 @@ int tarefas_carregar(ListaTarefas *l, const char *arquivo) {
 
     char linha[MAX_TEXTO + 32];
     while (fgets(linha, sizeof linha, f) && l->quantidade < MAX_TAREFAS) {
+        int proximo;
+        if (sscanf(linha, "#proximo=%d", &proximo) == 1) {
+            if (proximo > l->proximo_id) l->proximo_id = proximo;
+            continue;
+        }
         Tarefa t;
         int prio;
         char texto[MAX_TEXTO];
@@ -33,6 +41,7 @@ int tarefas_carregar(ListaTarefas *l, const char *arquivo) {
 int tarefas_salvar(const ListaTarefas *l, const char *arquivo) {
     FILE *f = fopen(arquivo, "w");
     if (!f) return -1;
+    fprintf(f, "#proximo=%d\n", l->proximo_id);
     for (int i = 0; i < l->quantidade; i++) {
         const Tarefa *t = &l->itens[i];
         fprintf(f, "%d|%d|%d|%s\n", t->id, t->prioridade, t->concluida, t->texto);
