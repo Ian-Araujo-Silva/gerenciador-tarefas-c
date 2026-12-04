@@ -43,3 +43,11 @@ $ ./tarefas listar --todas
 - Ordenação com `qsort` e função de comparação
 - Argumentos de linha de comando (`argc` / `argv`)
 - Separação em módulo (`tarefas.h` / `tarefas.c`) e programa principal
+
+## Testes
+
+```bash
+make test
+```
+
+Os testes cobrem adicionar, concluir, remover, ordenar, salvar e carregar tarefas, inclusive o caso de um ID removido não ser reaproveitado.
