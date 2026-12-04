@@ -1,4 +1,5 @@
 # ✅ Gerenciador de Tarefas (C)
+[![Testes](https://github.com/Ian-Araujo-Silva/gerenciador-tarefas-c/actions/workflows/testes.yml/badge.svg)](https://github.com/Ian-Araujo-Silva/gerenciador-tarefas-c/actions/workflows/testes.yml)
 
 Lista de tarefas de linha de comando escrita em C, com prioridades e salvamento em arquivo.
 
